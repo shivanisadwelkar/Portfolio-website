@@ -14,21 +14,81 @@ if (toggle) {
   );
 }
 
-// About page: highlight the side indicator for the section in view
-const dots = document.querySelectorAll('.scroll-indicator a');
-if (dots.length && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        dots.forEach((d) =>
-          d.classList.toggle('is-active', d.getAttribute('href') === '#' + entry.target.id)
-        );
-      });
-    },
-    { rootMargin: '-45% 0px -45% 0px' }
-  );
-  document.querySelectorAll('#about, #journey, #gallery').forEach((s) => observer.observe(s));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Take-over: the sticky first section scrolls to its own end, then the next section slides over it
+const takeovers = reduceMotion ? [] : [...document.querySelectorAll('.takeover')];
+function sizeTakeovers() {
+  takeovers.forEach((el) => {
+    el.style.top = Math.min(0, window.innerHeight - el.offsetHeight) + 'px';
+  });
+}
+function coverTakeovers() {
+  takeovers.forEach((el) => {
+    const next = el.nextElementSibling;
+    if (!next) return;
+    const p = 1 - next.getBoundingClientRect().top / window.innerHeight;
+    el.style.setProperty('--cover', Math.min(1, Math.max(0, p)).toFixed(3));
+  });
+}
+
+// About page: light up the side line for the section in view
+const dots = [...document.querySelectorAll('.scroll-indicator a')];
+const dotSections = dots.map((d) => document.querySelector(d.getAttribute('href')));
+function updateDots() {
+  if (!dots.length) return;
+  let active = 0;
+  dotSections.forEach((sec, i) => {
+    if (i > 0 && sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.5) active = i;
+  });
+  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  if (atEnd) active = dots.length - 1;
+  dots.forEach((d, i) => d.classList.toggle('is-active', i === active));
+}
+dots.forEach((d, i) =>
+  d.addEventListener('click', (e) => {
+    // The first section is sticky, so jump to the top of the page instead of its stuck position
+    if (i === 0) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  })
+);
+
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    coverTakeovers();
+    updateDots();
+    ticking = false;
+  });
+}
+sizeTakeovers();
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', () => { sizeTakeovers(); onScroll(); });
+window.addEventListener('load', () => { sizeTakeovers(); onScroll(); });
+
+// About photo: tilt towards the pointer with a shimmer on top
+const photo = document.querySelector('.about__photo');
+if (photo && !reduceMotion && window.matchMedia('(hover: hover)').matches) {
+  photo.addEventListener('pointermove', (e) => {
+    const r = photo.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    photo.classList.add('is-tilting');
+    photo.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg');
+    photo.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
+    photo.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+    photo.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    photo.style.setProperty('--sx', (100 - x * 100).toFixed(1) + '%');
+  });
+  photo.addEventListener('pointerleave', () => {
+    photo.classList.remove('is-tilting');
+    ['--rx', '--ry'].forEach((v) => photo.style.setProperty(v, '0deg'));
+  });
 }
 
 // Copy email to clipboard
