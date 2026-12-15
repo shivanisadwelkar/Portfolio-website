@@ -174,13 +174,62 @@ section > .container, section > .content { position: relative; z-index: 1; }
   aspect-ratio: 615.641 / 855;
   overflow: hidden;
 }
-.hero__portrait img {
+/* The artwork box keeps Figma's crop; earrings and glasses glint sit on top of it
+   in the source image's own coordinates (1200 x 2004). */
+.hero__art {
   position: absolute;
   width: 125.15%;
   height: 150.49%;
   left: -25.18%;
   top: -50.53%;
-  max-width: none;
+}
+.hero__art > img, .hero__art > svg { position: absolute; max-width: none; }
+.hero__base { inset: 0; width: 100%; height: 100%; }
+
+/* Earrings swing gently like pendulums from where they hang */
+.earring { will-change: transform; animation: swing 3.6s ease-in-out infinite; }
+.earring--right {
+  left: 76%; top: 69.96%; width: 10.5%; height: 7.884%;
+  transform-origin: 26% 11%;
+}
+.earring--left {
+  left: 49.75%; top: 77.096%; width: 5.667%; height: 3.094%;
+  transform-origin: 50% 0;
+  animation-duration: 3.1s;
+  animation-delay: -1.2s;
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+/* Hover: a shine sweeps across the lenses, then the sparkle on the frame twinkles */
+.glint { inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.glint__band { transform: translateX(0) skewX(-24deg); transform-box: fill-box; transform-origin: center; opacity: 0; }
+.glint__star {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: .9;
+  transform: scale(.6);
+}
+.hero__portrait.is-glinting .glint__band { animation: glint-sweep .9s ease-in-out forwards; }
+.hero__portrait.is-glinting .glint__star { animation: star-twinkle .9s ease-out .75s both; }
+@keyframes glint-sweep {
+  0% { transform: translateX(0) skewX(-24deg); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(640px) skewX(-24deg); opacity: 0; }
+}
+@keyframes star-twinkle {
+  0% { transform: scale(.6) rotate(0deg); opacity: .9; }
+  35% { transform: scale(2.1) rotate(45deg); opacity: 1; filter: drop-shadow(0 0 6px #fff); }
+  70% { transform: scale(1.1) rotate(80deg); opacity: 1; }
+  100% { transform: scale(.6) rotate(90deg); opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .earring { animation: none; }
+  .hero__portrait.is-glinting .glint__band,
+  .hero__portrait.is-glinting .glint__star { animation: none; }
 }
 
 .hero__text {

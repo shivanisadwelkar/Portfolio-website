@@ -148,6 +148,18 @@ if (strip && !reduceMotion) {
   requestAnimationFrame(tick);
 }
 
+// Home portrait: hovering (or tapping on phones) plays the glasses shine once
+const portrait = document.querySelector('.hero__portrait');
+if (portrait && !reduceMotion) {
+  const play = () => {
+    if (portrait.classList.contains('is-glinting')) return;
+    portrait.classList.add('is-glinting');
+    setTimeout(() => portrait.classList.remove('is-glinting'), 1800);
+  };
+  portrait.addEventListener('pointerenter', play);
+  portrait.addEventListener('pointerdown', play);
+}
+
 // About photo: tilt towards the pointer with a shimmer on top
 const photo = document.querySelector('.about__photo');
 if (photo && !reduceMotion && window.matchMedia('(hover: hover)').matches) {
