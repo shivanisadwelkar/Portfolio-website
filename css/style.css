@@ -277,7 +277,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
 .menu-toggle {
   display: none;
   position: absolute;
-  z-index: 20;
+  z-index: 60;
   top: 22px;
   left: 22px;
   width: 32px;
@@ -695,29 +695,67 @@ section > .container, section > .content { position: relative; z-index: 1; }
    EFFECTS
    ========================================================== */
 
-/* Home portrait keeps the soft blur from the Figma frame */
-.hero__portrait img { filter: blur(clamp(2px, 0.31vw, 4.463px)); }
+/* Home portrait: Figma layer blur 4.463px. Figma's blur value is about twice
+   the CSS blur radius, so 4.463 in Figma ≈ 2.23px here (at 1440 wide). */
+.hero__portrait img { filter: blur(clamp(1.4px, 0.155vw, 2.23px)); }
 
 /* Menu stays on screen while scrolling */
-.nav { position: fixed; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+.nav { position: fixed; z-index: 50; }
+.nav a { position: relative; z-index: 1; transition: color .35s ease; }
+.nav a:hover, .nav a:focus-visible { background: transparent; color: var(--white); }
+.nav__pill {
+  position: absolute;
+  z-index: 0;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 0;
+  border-radius: 29px;
+  background: var(--accent);
+  box-shadow: 0 3px 0 #000;
+  opacity: 0;
+  transform: translateX(var(--pill-x, 0px));
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), width .45s cubic-bezier(.22, 1, .36, 1), opacity .25s ease;
+  pointer-events: none;
+}
+.nav.has-pill .nav__pill { opacity: 1; }
 
-/* Take-over: the first section sticks and the next sections slide over it.
-   js/main.js sets `top` so a section taller than the screen scrolls to its end first. */
-.takeover { position: sticky; top: 0; z-index: 0; }
+/* Dark blurred band behind the menu once the page has scrolled */
+.nav-scrim {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 222px;
+  background: linear-gradient(to bottom, #151515 13%, rgba(29, 29, 29, 0) 84%);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.is-scrolled .nav-scrim { opacity: 1; }
+
+/* Take-over: each sticky section is covered by the next one sliding up.
+   js/main.js sets `top` (so tall sections scroll to their end first) and the stacking order. */
+.takeover { position: sticky; top: 0; }
 .takeover::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 3;
   background: #000;
-  opacity: calc(var(--cover, 0) * .55);
+  opacity: calc(var(--cover, 0) * .6);
   pointer-events: none;
 }
-.takeover ~ section {
-  z-index: 1;
-  background: var(--bg);
+.takeover ~ section { background: var(--bg); }
+.takeover + section {
+  border-radius: 40px 40px 0 0;
+  box-shadow: 0 -28px 60px rgba(0, 0, 0, .55);
 }
-.takeover + section { box-shadow: 0 -28px 60px rgba(0, 0, 0, .55); }
 
 /* About photo: card tilt with a light shimmer on hover */
 .about__photo {
@@ -750,8 +788,11 @@ section > .container, section > .content { position: relative; z-index: 1; }
 .scroll-indicator a.is-active:hover { background: var(--accent); }
 
 @media (max-width: 760px) {
-  .hero__portrait img { filter: blur(2.5px); }
-  .nav { box-shadow: none; }
+  .hero__portrait img { filter: blur(1.6px); }
+  .nav-scrim { height: 110px; }
+  .nav__pill { display: none; }
+  .nav a:hover { color: var(--accent); }
+  .takeover + section { border-radius: 24px 24px 0 0; }
 }
 
 @media (min-width: 761px) and (max-width: 1100px) {

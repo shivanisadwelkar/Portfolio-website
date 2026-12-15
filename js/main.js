@@ -18,6 +18,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 // Take-over: the sticky first section scrolls to its own end, then the next section slides over it
 const takeovers = reduceMotion ? [] : [...document.querySelectorAll('.takeover')];
+// Later sections stack above earlier ones so each slides over the one before it
+document.querySelectorAll('main > section').forEach((sec, i) => { sec.style.zIndex = i + 1; });
 function sizeTakeovers() {
   takeovers.forEach((el) => {
     el.style.top = Math.min(0, window.innerHeight - el.offsetHeight) + 'px';
@@ -62,6 +64,7 @@ function onScroll() {
   requestAnimationFrame(() => {
     coverTakeovers();
     updateDots();
+    document.body.classList.toggle('is-scrolled', window.scrollY > 40);
     ticking = false;
   });
 }
@@ -70,6 +73,33 @@ onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', () => { sizeTakeovers(); onScroll(); });
 window.addEventListener('load', () => { sizeTakeovers(); onScroll(); });
+
+// Menu: a red pill glides to whichever item is hovered
+const nav = document.querySelector('.nav');
+const pill = nav && nav.querySelector('.nav__pill');
+if (pill) {
+  const moveTo = (a) => {
+    pill.style.width = a.offsetWidth + 'px';
+    pill.style.setProperty('--pill-x', a.offsetLeft + 'px');
+  };
+  nav.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('pointerenter', () => {
+      if (!nav.classList.contains('has-pill')) {
+        // First hover: place the pill without sliding in from the left edge
+        pill.style.transition = 'opacity .25s ease';
+        moveTo(a);
+        pill.getBoundingClientRect();
+        pill.style.transition = '';
+      } else {
+        moveTo(a);
+      }
+      nav.classList.add('has-pill');
+    });
+    a.addEventListener('focus', () => { moveTo(a); nav.classList.add('has-pill'); });
+  });
+  nav.addEventListener('pointerleave', () => nav.classList.remove('has-pill'));
+  nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) nav.classList.remove('has-pill'); });
+}
 
 // About photo: tilt towards the pointer with a shimmer on top
 const photo = document.querySelector('.about__photo');
