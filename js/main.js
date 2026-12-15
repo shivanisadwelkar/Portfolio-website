@@ -160,6 +160,19 @@ if (portrait && !reduceMotion) {
   portrait.addEventListener('pointerdown', play);
 }
 
+// Home name: hovering (or tapping) the name plays a shimmer once
+const nameBlock = document.querySelector('.hero__text');
+const nameEl = nameBlock && nameBlock.querySelector('h1');
+if (nameEl && !reduceMotion) {
+  const shimmer = () => {
+    if (nameBlock.classList.contains('is-shimmering')) return;
+    nameBlock.classList.add('is-shimmering');
+    setTimeout(() => nameBlock.classList.remove('is-shimmering'), 1900);
+  };
+  nameEl.addEventListener('pointerenter', shimmer);
+  nameEl.addEventListener('pointerdown', shimmer);
+}
+
 // About photo: tilt towards the pointer with a shimmer on top
 const photo = document.querySelector('.about__photo');
 if (photo && !reduceMotion && window.matchMedia('(hover: hover)').matches) {

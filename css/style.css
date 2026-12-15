@@ -203,6 +203,24 @@ section > .container, section > .content { position: relative; z-index: 1; }
   50% { transform: rotate(3.5deg); }
 }
 
+/* Name shimmer: on hover (tap on phones) a soft coral glow sweeps through the letters */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero__first, .hero__last {
+    background-image: linear-gradient(105deg, #fff 0%, #fff 38%, #f2838a 46%, #e9666f 50%, #f7b3b6 56%, #fff 64%, #fff 100%);
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero__text.is-shimmering .hero__first { animation: name-shimmer 1.6s ease-in-out; }
+  .hero__text.is-shimmering .hero__last { animation: name-shimmer 1.6s ease-in-out .18s; }
+}
+@keyframes name-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
 /* Hover: a shine sweeps across the lenses, then the sparkle on the frame twinkles */
 .glint { inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .glint__band { transform: translateX(0) skewX(-24deg); transform-box: fill-box; transform-origin: center; opacity: 0; }
@@ -228,6 +246,8 @@ section > .container, section > .content { position: relative; z-index: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .earring { animation: none; }
+  .hero__text.is-shimmering .hero__first,
+  .hero__text.is-shimmering .hero__last { animation: none; }
   .hero__portrait.is-glinting .glint__band,
   .hero__portrait.is-glinting .glint__star { animation: none; }
 }
