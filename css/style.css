@@ -161,13 +161,9 @@ section > .container, section > .content { position: relative; z-index: 1; }
   max-height: 900px;
 }
 .hero .shard--mobile { display: none; }
-.hero .shard { left: 14.5%; top: 30px; width: 112.5vw; min-width: 1100px; }
-/* Figma uses a progressive blur on this shape: soft on the left, crisp on the right.
-   A sharp copy is faded in from the middle over the blurred one. */
-.hero .shard--sharp {
-  -webkit-mask-image: linear-gradient(to right, transparent 42%, #000 56%);
-          mask-image: linear-gradient(to right, transparent 42%, #000 56%);
-}
+/* Figma's own render of the red shape (its progressive blur can't be exported as SVG).
+   The image covers the visible part of the 1440 x 900 frame from (209, 30). */
+.hero .shard { left: 14.53%; top: 30px; width: 85.49vw; min-width: 836px; height: auto; }
 
 .hero__portrait {
   position: absolute;
@@ -634,16 +630,13 @@ section > .container, section > .content { position: relative; z-index: 1; }
   /* Home hero follows the 390 x 844 phone frame */
   .hero { height: 844px; min-height: 0; max-height: none; }
   .hero .shard--desktop { display: none; }
-  .hero .shard--mobile.shard--sharp {
-    -webkit-mask-image: linear-gradient(to right, transparent 30%, #000 44%);
-            mask-image: linear-gradient(to right, transparent 30%, #000 44%);
-  }
+
   .hero .shard--mobile {
     display: block;
     left: 10px;
     top: 287px;
-    width: 600px;
-    height: 657px;
+    width: 380px;
+    height: 557px;
     min-width: 0;
     transform: none;
     opacity: 1;
