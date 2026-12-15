@@ -160,6 +160,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
   min-height: 560px;
   max-height: 900px;
 }
+.hero .shard--mobile { display: none; }
 .hero .shard { left: 14.5%; top: 30px; width: 112.5vw; min-width: 1100px; }
 
 .hero__portrait {
@@ -214,6 +215,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
   z-index: 2;
   left: 20.625%;
   top: 73.4%;
+  width: max-content;
   font-size: clamp(9px, 1.028vw, 14.8px);
 }
 .worked__label {
@@ -238,6 +240,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
 .worked__logos li { display: flex; align-items: center; }
 .worked__logos li + li::before {
   content: "";
+  flex: none;
   width: 1px;
   height: 1.486em;
   background: #fff;
@@ -572,6 +575,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
   scroll-snap-align: start;
 }
 .gallery__strip img.big { height: 514px; }
+.gallery__strip.is-drifting { scroll-snap-type: none; }
 
 /* ==========================================================
    CATEGORY PAGES
@@ -608,25 +612,45 @@ section > .container, section > .content { position: relative; z-index: 1; }
   .menu-open .nav { display: flex; }
   .menu-toggle { display: block; position: fixed; }
 
-  .hero { height: auto; min-height: 844px; max-height: none; display: flex; flex-direction: column; }
-  .hero__text { order: -1; }
-  .hero .shard { left: -30%; top: 260px; width: 640px; min-width: 0; transform: rotate(-70deg); opacity: .75; }
-  .hero__text { position: relative; left: auto; top: auto; padding: 92px 0 0 26px; }
-  .hero__first { font-size: 84px; }
-  .hero__last { font-size: 52px; margin-left: 1.02em; }
-  .hero__tagline { font-size: 15.5px; letter-spacing: 0.02em; margin-top: 18px; }
-  .worked { position: relative; order: -1; left: auto; top: auto; align-self: flex-start; margin: 26px 0 0 26px; font-size: 10.5px; }
-  .hero__portrait {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 100%;
-    height: 560px;
-    margin-top: 10px;
-    flex: 1;
+  /* Home hero follows the 390 x 844 phone frame */
+  .hero { height: 844px; min-height: 0; max-height: none; }
+  .hero .shard--desktop { display: none; }
+  .hero .shard--mobile {
+    display: block;
+    left: 10px;
+    top: 287px;
+    width: 600px;
+    height: 657px;
+    min-width: 0;
+    transform: none;
+    opacity: 1;
   }
-  .hero__portrait { aspect-ratio: auto; }
-  .hero__portrait img { width: 132%; height: auto; left: -12%; top: -235px; }
+  .hero__text { position: static; }
+  .hero__text br { display: none; }
+  .hero__first, .hero__last { position: absolute; z-index: 2; line-height: 1.15; margin: 0; }
+  .hero__first { left: 28px; top: 78px; font-size: 87.2px; }
+  .hero__last { left: 87.45px; top: 152.4px; font-size: 55.5px; }
+  .hero__tagline {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 228px;
+    transform: translateX(-50%);
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 0;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .worked { left: 50%; top: 270px; transform: translateX(-50%); font-size: 9.62px; }
+  .hero__portrait {
+    left: 29px;
+    top: 276px;
+    width: 432.565px;
+    height: 600.745px;
+    aspect-ratio: auto;
+    margin: 0;
+  }
 
   .featured { padding: 40px 0 30px; }
   .featured .cards {
@@ -665,12 +689,13 @@ section > .container, section > .content { position: relative; z-index: 1; }
   .page-top { padding-top: 24px; }
   .circle-btn--back { transform: scale(.55); transform-origin: top left; }
 
-  .about { min-height: 0; padding-bottom: 50px; }
+  .about { min-height: 0; padding-bottom: 140px; }
   .about__grid { grid-template-columns: 1fr; grid-template-areas: "head" "photo" "body"; margin-top: 10px; }
   .about__photo { width: 64%; margin: 30px auto 0; }
   .about__text { font-size: 15px; margin-top: 40px; padding-left: 0; }
   .about .btn--email { font-size: 14px; box-shadow: 0 3px 0 #000; }
-  .about .links { font-size: 14px; margin-left: 0; }
+  .about .links { font-size: 14px; margin-left: 0; margin-top: 17px; }
+  .about .email-row { margin-top: 37px; }
   .scroll-indicator { display: none; }
 
   .journey { padding: 30px 0 60px; }
@@ -694,10 +719,6 @@ section > .container, section > .content { position: relative; z-index: 1; }
 /* ==========================================================
    EFFECTS
    ========================================================== */
-
-/* Home portrait: Figma layer blur 4.463px. Figma's blur value is about twice
-   the CSS blur radius, so 4.463 in Figma ≈ 2.23px here (at 1440 wide). */
-.hero__portrait img { filter: blur(clamp(1.4px, 0.155vw, 2.23px)); }
 
 /* Menu stays on screen while scrolling */
 .nav { position: fixed; z-index: 50; }
@@ -788,7 +809,6 @@ section > .container, section > .content { position: relative; z-index: 1; }
 .scroll-indicator a.is-active:hover { background: var(--accent); }
 
 @media (max-width: 760px) {
-  .hero__portrait img { filter: blur(1.6px); }
   .nav-scrim { height: 110px; }
   .nav__pill { display: none; }
   .nav a:hover { color: var(--accent); }

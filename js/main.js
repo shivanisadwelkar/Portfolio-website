@@ -101,6 +101,44 @@ if (pill) {
   nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) nav.classList.remove('has-pill'); });
 }
 
+// Gallery: photos drift slowly sideways until the visitor scrolls the strip themselves
+const strip = document.querySelector('.gallery__strip');
+if (strip && !reduceMotion) {
+  const SPEED = 22; // pixels per second
+  let pos = strip.scrollLeft;
+  let dir = 1;
+  let last = 0;
+  let visible = false;
+  let stopped = false;
+  let pausedUntil = 0;
+  const stop = () => {
+    stopped = true;
+    strip.classList.remove('is-drifting');
+  };
+  ['pointerdown', 'touchstart', 'keydown'].forEach((ev) =>
+    strip.addEventListener(ev, stop, { passive: true })
+  );
+  strip.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) stop();
+  }, { passive: true });
+  const tick = (t) => {
+    if (stopped) return;
+    const dt = last ? Math.min(t - last, 100) / 1000 : 0;
+    last = t;
+    if (visible && t > pausedUntil) {
+      const max = strip.scrollWidth - strip.clientWidth;
+      pos += dir * SPEED * dt;
+      if (pos >= max) { pos = max; dir = -1; pausedUntil = t + 1500; }
+      if (pos <= 0) { pos = 0; dir = 1; pausedUntil = t + 1500; }
+      strip.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(strip);
+  strip.classList.add('is-drifting');
+  requestAnimationFrame(tick);
+}
+
 // About photo: tilt towards the pointer with a shimmer on top
 const photo = document.querySelector('.about__photo');
 if (photo && !reduceMotion && window.matchMedia('(hover: hover)').matches) {
