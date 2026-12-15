@@ -10,7 +10,7 @@ Static site (plain HTML, CSS and JavaScript) built from the Figma file "final fr
 ## Still to fill in
 - Behance links for every "Open >>" button (search for `href="#"`)
 - Behance, LinkedIn and Socials links in the Contact and About sections
-- `assets/resume.pdf`
+- Resume PDF (add it as `assets/resume.pdf` and point the Resume links at it)
 - Real project thumbnails (currently all use `assets/img/card-placeholder.jpg`)
 - A flat image for the Swiggy banner (`assets/img/banner-swiggy.jpg` is a stand-in)
 
