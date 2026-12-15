@@ -92,6 +92,40 @@ section > .container, section > .content { position: relative; z-index: 1; }
 }
 .btn--email:hover { box-shadow: 0 8px 0 #000; }
 
+.email-row { display: flex; align-items: center; gap: 0; }
+.copy-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.copy-btn img { width: 22.5px; height: 22.5px; }
+.copy-btn:hover { background: rgba(255,255,255,.08); }
+.copy-btn__tip {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-dark);
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.copy-btn.is-copied .copy-btn__tip { opacity: 1; }
+
 .circle-btn {
   display: inline-block;
   width: 62px;
@@ -171,6 +205,46 @@ section > .container, section > .content { position: relative; z-index: 1; }
   white-space: nowrap;
 }
 
+/* "Worked with" logo row; sizes in em, 1em = 14.8px at 1440 */
+.worked {
+  position: absolute;
+  z-index: 2;
+  left: 20.625%;
+  top: 73.4%;
+  font-size: clamp(9px, 1.028vw, 14.8px);
+}
+.worked__label {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  font-size: 1em;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .7;
+  line-height: 1.15;
+}
+.worked__label::before,
+.worked__label::after { content: ""; flex: 1; border-top: 1px solid #fff; position: relative; top: .37em; }
+.worked__logos {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: .55em 0 0;
+  padding: 0;
+}
+.worked__logos li { display: flex; align-items: center; }
+.worked__logos li + li::before {
+  content: "";
+  width: 1px;
+  height: 1.486em;
+  background: #fff;
+  margin: 0 2.297em 0 1.216em;
+}
+.worked__logos li:last-child::before { margin: 0 2.095em 0 2.297em; }
+.logo--swiggy { width: 7.757em; height: 2.331em; }
+.logo--instamart { width: 5.946em; height: 2.432em; }
+.logo--eeksaurus { width: 2.385em; height: 3.73em; }
+
 /* Top navigation pill (desktop) */
 .nav {
   position: absolute;
@@ -194,7 +268,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
   border-radius: 29px;
   transition: color .15s ease, background .15s ease;
 }
-.nav a:hover { color: var(--accent); }
+.nav a:hover, .nav a:focus-visible { background: var(--accent); color: var(--white); }
 
 /* Mobile menu */
 .menu-toggle {
@@ -259,7 +333,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
   position: absolute;
   inset: 0;
   background: var(--bg);
-  opacity: .75;
+  opacity: .8;
   transition: opacity .3s ease;
 }
 .card:hover::after { opacity: .45; }
@@ -274,17 +348,21 @@ section > .container, section > .content { position: relative; z-index: 1; }
 }
 .card__title {
   font-weight: 700;
-  font-size: clamp(17px, 1.67vw, 24px);
+  font-size: clamp(17px, 1.74vw, 25px);
   line-height: 1.2;
 }
 .card__text {
   font-weight: 300;
-  font-size: clamp(13px, 1.11vw, 16px);
+  font-size: clamp(13px, 1.25vw, 18px);
   line-height: 1.2;
   margin-top: 12px;
   max-width: 282px;
 }
 .card .btn { margin-top: 14px; }
+.card--no-text .card__title { font-size: clamp(20px, 2.08vw, 30px); }
+.card--no-text .btn { margin-top: 17px; }
+.btn--soon { width: auto; padding: 0 35px; cursor: default; }
+.btn--soon:hover, .btn--soon:active { transform: none; box-shadow: 0 3px 0 #000; filter: none; }
 
 /* ==========================================================
    ALL (category banners)
@@ -349,7 +427,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
    ========================================================== */
 .contact { padding: 74px 0 70px; min-height: 521px; }
 .contact .shard { left: -26%; top: 78px; transform: rotate(180deg) scaleY(-1); opacity: .6; }
-.contact .btn--email { margin-top: 61px; margin-left: 18px; }
+.contact .email-row { margin-top: 61px; margin-left: 18px; }
 .contact .links { margin-left: 18px; }
 .to-top {
   position: absolute;
@@ -387,7 +465,9 @@ section > .container, section > .content { position: relative; z-index: 1; }
 }
 .about__text p + p { margin-top: 1.22em; }
 .about__text em { font-style: oblique; }
-.about .btn--email { font-size: 24.9px; margin-top: 50px; margin-left: 11px; box-shadow: 0 4.5px 0 #000; }
+.about .btn--email { font-size: 24.9px; box-shadow: 0 4.5px 0 #000; }
+.about .email-row { margin-top: 50px; margin-left: 11px; }
+.about .copy-btn { width: 62px; height: 62px; }
 .about .links { font-size: 20px; margin-left: 11px; }
 .about__photo {
   margin-top: 20px;
@@ -532,6 +612,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
   .hero__first { font-size: 84px; }
   .hero__last { font-size: 52px; margin-left: 1.02em; }
   .hero__tagline { font-size: 15.5px; letter-spacing: 0.02em; margin-top: 18px; }
+  .worked { position: relative; order: -1; left: auto; top: auto; align-self: flex-start; margin: 26px 0 0 26px; font-size: 10.5px; }
   .hero__portrait {
     position: relative;
     left: auto;
@@ -557,8 +638,10 @@ section > .container, section > .content { position: relative; z-index: 1; }
   .featured .card { flex: 0 0 75%; scroll-snap-align: start; }
 
   .card__title { font-size: 16px; }
+  .card--no-text .card__title { font-size: 20px; }
   .card__text { font-size: 12px; margin-top: 8px; }
   .card .btn, .banner .btn { width: 96px; height: 34px; font-size: 12px; margin-top: 10px; }
+  .card .btn--soon { width: auto; padding: 0 18px; }
 
   .all { padding: 40px 0 60px; }
   .all .shard { display: none; }
@@ -569,7 +652,10 @@ section > .container, section > .content { position: relative; z-index: 1; }
   .banner__role { font-size: 11px; }
 
   .contact { min-height: 0; padding: 40px 0 90px; }
-  .contact .btn--email { font-size: 14px; margin-top: 28px; margin-left: 0; box-shadow: 0 3px 0 #000; }
+  .contact .btn--email { font-size: 14px; box-shadow: 0 3px 0 #000; }
+  .contact .email-row, .about .email-row { margin-top: 28px; margin-left: 0; }
+  .copy-btn, .about .copy-btn { width: 44px; height: 44px; }
+  .copy-btn img { width: 18px; height: 18px; }
   .contact .links { margin-left: 0; font-size: 14px; }
   .to-top { bottom: 24px; transform: scale(.55); transform-origin: bottom right; }
 
@@ -580,7 +666,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
   .about__grid { grid-template-columns: 1fr; grid-template-areas: "head" "photo" "body"; margin-top: 10px; }
   .about__photo { width: 64%; margin: 30px auto 0; }
   .about__text { font-size: 15px; margin-top: 40px; padding-left: 0; }
-  .about .btn--email { font-size: 14px; margin-left: 0; margin-top: 40px; box-shadow: 0 3px 0 #000; }
+  .about .btn--email { font-size: 14px; box-shadow: 0 3px 0 #000; }
   .about .links { font-size: 14px; margin-left: 0; }
   .scroll-indicator { display: none; }
 

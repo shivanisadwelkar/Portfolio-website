@@ -8,11 +8,8 @@ Static site (plain HTML, CSS and JavaScript) built from the Figma file "final fr
 - `swiggy.html`, `studio-eeksaurus.html`, `illustration.html`, `films-and-motion.html`: one page per category
 
 ## Still to fill in
-- Behance links for every "Open >>" button (search for `href="#"`)
-- Behance, LinkedIn and Socials links in the Contact and About sections
-- Resume PDF (add it as `assets/resume.pdf` and point the Resume links at it)
-- Real project thumbnails (currently all use `assets/img/card-placeholder.jpg`)
-- A flat image for the Swiggy banner (`assets/img/banner-swiggy.jpg` is a stand-in)
+- Behance link for "Instamart Off App - Visual Identity" (button shows "Coming soon" until then)
+- A flat image for the Swiggy banner (`assets/img/banner-swiggy.jpg` is a crop of the Brandbook artwork, not the Figma collage)
 
 ## Preview locally
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.

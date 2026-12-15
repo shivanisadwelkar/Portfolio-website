@@ -30,3 +30,21 @@ if (dots.length && 'IntersectionObserver' in window) {
   );
   document.querySelectorAll('#about, #journey, #gallery').forEach((s) => observer.observe(s));
 }
+
+// Copy email to clipboard
+document.querySelectorAll('.copy-btn').forEach((btn) => {
+  const tip = btn.querySelector('.copy-btn__tip');
+  let timer;
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(text);
+      tip.textContent = 'Copied!';
+    } catch {
+      tip.textContent = text;
+    }
+    btn.classList.add('is-copied');
+    clearTimeout(timer);
+    timer = setTimeout(() => btn.classList.remove('is-copied'), 1600);
+  });
+});
