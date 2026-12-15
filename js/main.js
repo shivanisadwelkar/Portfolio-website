@@ -1,3 +1,12 @@
+// External links (Behance, LinkedIn, Linktree): on desktop they open in a new tab.
+// On phones a new tab has no "back" to the portfolio, so open them in the same tab
+// instead; the phone's Back button then returns here.
+if (window.matchMedia('(max-width: 760px), (pointer: coarse)').matches) {
+  document.querySelectorAll('a[target="_blank"]').forEach((a) => {
+    if (a.hostname && a.hostname !== location.hostname) a.removeAttribute('target');
+  });
+}
+
 // Mobile menu
 const toggle = document.querySelector('.menu-toggle');
 if (toggle) {

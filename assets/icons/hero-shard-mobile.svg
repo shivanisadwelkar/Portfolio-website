@@ -6,7 +6,7 @@
 <filter id="filter0_f_0_100" x="0" y="0" width="600" height="657" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="0" result="effect1_foregroundBlur_0_100"/>
+<feGaussianBlur stdDeviation="8" result="effect1_foregroundBlur_0_100"/>
 </filter>
 <linearGradient id="paint0_linear_0_100" x1="-39.7443" y1="428.598" x2="204.688" y2="408.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#1F1E1E" stop-opacity="0"/>
