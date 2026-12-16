@@ -210,3 +210,21 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
     timer = setTimeout(() => btn.classList.remove('is-copied'), 1600);
   });
 });
+
+// Illustration page: titles show on hover; on touch screens a tap shows a title (tap again to hide)
+const arts = document.querySelectorAll('.art--named');
+if (arts.length && !window.matchMedia('(hover: hover)').matches) {
+  arts.forEach((art) => {
+    art.addEventListener('click', () => {
+      const on = !art.classList.contains('is-active');
+      arts.forEach((a) => a.classList.remove('is-active'));
+      art.classList.toggle('is-active', on);
+    });
+  });
+}
+
+// Sensitive artwork: reveal on "See Now"
+document.querySelectorAll('.art--sensitive').forEach((art) => {
+  const btn = art.querySelector('.art__veil-btn');
+  if (btn) btn.addEventListener('click', () => art.classList.add('is-revealed'));
+});
