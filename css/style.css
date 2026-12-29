@@ -442,6 +442,7 @@ section > .container, section > .content { position: relative; z-index: 1; }
   max-width: none;
   font-size: min(clamp(13px, 1.25vw, 18px), 5.5cqw);
 }
+.card__text .nowrap { white-space: nowrap; }
 .card .btn { margin-top: 14px; }
 .card--no-text .card__title { font-size: clamp(20px, 2.08vw, 30px); }
 .card--no-text .btn { margin-top: 17px; }
