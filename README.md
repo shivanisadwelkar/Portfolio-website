@@ -8,7 +8,6 @@ Static site (plain HTML, CSS and JavaScript) built from the Figma file "final fr
 - `swiggy.html`, `studio-eeksaurus.html`, `illustration.html`, `films-and-motion.html`: one page per category
 
 ## Still to fill in
-- Behance link for "Instamart Off App - Visual Identity" (button shows "Coming soon" until then)
 - A flat image for the Swiggy banner (`assets/img/banner-swiggy.jpg` is a crop of the Brandbook artwork, not the Figma collage)
 
 ## Preview locally
